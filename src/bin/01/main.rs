@@ -24,7 +24,7 @@ fn main() {
 
     let mut top_entries = [(-1, 0), (-1, 0), (-1, 0)];
 
-    for key in discovery_order {
+    for key in discovery_order.iter() {
         let count = *input_count.get(&key).unwrap_or(&0);
         for idx in 0..=top_entries.len() {
             let top_entry = top_entries.get(idx).unwrap_or(&(-1, i32::MAX));
@@ -33,7 +33,7 @@ fn main() {
                     for shift_idx in 0..(idx - 1) {
                         top_entries[shift_idx] = top_entries[shift_idx + 1];
                     }
-                    top_entries[idx - 1] = (key, count);
+                    top_entries[idx - 1] = (*key, count);
                 }
                 break;
             }
@@ -44,7 +44,33 @@ fn main() {
     println!("({} {})", top_entries[1].0, top_entries[1].1);
     println!("({} {})", top_entries[2].0, top_entries[2].1);
 
-    let result = top_entries.iter().fold(1, |acc, item| acc * item.0);
+    let part_one_result = top_entries.iter().fold(1, |acc, item| acc * item.0);
 
-    println!("{}", result);
+    println!("{}", part_one_result);
+
+    let mut bottom_entries = [(-1, i32::MAX), (-1, i32::MAX), (-1, i32::MAX)];
+
+    for key in discovery_order.iter() {
+        let count = *input_count.get(&key).unwrap_or(&0);
+        for idx in 0..=bottom_entries.len() {
+            let bottom_entry = bottom_entries.get(idx).unwrap_or(&(-1, i32::MIN));
+            if count >= bottom_entry.1 {
+                if idx > 0 {
+                    for shift_idx in 0..(idx - 1) {
+                        bottom_entries[shift_idx] = bottom_entries[shift_idx + 1];
+                    }
+                    bottom_entries[idx - 1] = (*key, count);
+                }
+                break;
+            }
+        }
+    }
+
+    println!("({} {})", bottom_entries[0].0, bottom_entries[0].1);
+    println!("({} {})", bottom_entries[1].0, bottom_entries[1].1);
+    println!("({} {})", bottom_entries[2].0, bottom_entries[2].1);
+
+    let part_two_result = bottom_entries.iter().fold(1, |acc, item| acc * item.0);
+
+    println!("{}", part_two_result);
 }
