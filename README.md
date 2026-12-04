@@ -19,3 +19,11 @@ Beware: potential spoilers!
   
   Rust-wise, moving between `String`, `str`, and `&str` is still a bit nebulous to me. At the same time, iterators are super fun! WDYM I can just `iter::repeat` a value and `take(n)`? What an elegant standard library.
 </details>
+
+<details>
+  <summary>Problem 03</summary>
+  
+  Encountered quite a few issues with borrows and whatnot, again. I set out to use a `Vec<Vec<T>>` (which I know it's inefficient, but whatever) but couldn't get it to work. I guess I still can't get memory to do my bidding.
+
+  Regarding the problem itself, in the second part, it really stress-tested my overall approach. Execution takes around 30 seconds on my machine--even with a few optimizations in place. I wanted to consume input as I read it, without loading it all into memory, but maybe it backfired a little. Classic issue of memory vs speed, I guess.
+</details>
